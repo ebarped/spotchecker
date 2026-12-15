@@ -395,7 +395,7 @@ func Default() Config {
 			},
 		},
 		Tiers: TierConfig{
-			P0Min:                 45,
+			P0Min:                 37,
 			P1Min:                 35,
 			P2Min:                 20,
 			MinConfidence:         0.5,

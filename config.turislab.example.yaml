@@ -204,7 +204,7 @@ scoring:
 # Tiers y priorización
 # -----------------------------------------------------------------------------
 tiers:
-  p0_min: 45                      # Umbral P0. Opciones: 0-100. [PoC] 45: calibrado a la cobertura de evidencia actual (solo closure+staleness, máximo ~50). [Prod] 80 al añadir fuentes de calidad e impacto.
+  p0_min: 37                      # Umbral P0. Opciones: 0-100. [PoC] 37: calibrado a la cobertura de evidencia actual (solo closure+staleness, máximo ~50). [Prod] 80 al añadir fuentes de calidad e impacto.
   p1_min: 35                      # Umbral P1. Opciones: 0-100. [PoC] 35. [Prod] 65.
   p2_min: 20                      # Umbral P2. Opciones: 0-100. [PoC] 20. [Prod] 45.
   min_confidence: 0.5             # Confianza mínima para asignar P0. Opciones: 0.0-1.0.

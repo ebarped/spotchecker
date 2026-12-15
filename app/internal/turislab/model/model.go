@@ -213,7 +213,7 @@ func DefaultTierConfig() TierConfig {
 	// staleness contribute, so priorities top out around 50. Raise them
 	// (e.g. 80/65/45) when quality/impact sources come online.
 	return TierConfig{
-		P0Min:                 45,
+		P0Min:                 37,
 		P1Min:                 35,
 		P2Min:                 20,
 		MinConfidenceP0:       0.5,

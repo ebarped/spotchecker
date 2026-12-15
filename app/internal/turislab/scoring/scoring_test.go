@@ -320,3 +320,21 @@ func TestWebsiteFactIsNotEvidence(t *testing.T) {
 		t.Error("risk_known = true, but a fact says nothing about the business state")
 	}
 }
+
+func TestClosedOnGoogleWithLiveSiteReachesP0(t *testing.T) {
+	// Regression for R-CO-003225 EL PESCADOR II: Google declares it closed
+	// and its newest review is two years old, but the website still answers.
+	// Never inspected, it must be a "visit now", not a P1.
+	signals := []*model.Signal{
+		signal(model.KindBusinessStatus, model.FamilyDirectStatus, "permanently_closed", 1.0, 0.75, 0.90),
+		signal(model.KindRating, model.FamilyReviews, "3.9", 3.9, 0.70, 0.30),
+		signal(model.KindReviewCount, model.FamilyReviews, "281", 281, 0.70, 0.20),
+		signal(model.KindReviewRecency, model.FamilyActivity, "2024-12-28 (hace 717 días)", 0.75, 0.60, 0.50),
+		signal(model.KindWebStatus, model.FamilyActivity, "ok", 0.0, 0.75, 0.30),
+	}
+	score := engine().Compute(est("e1"), signals, nil, 730)
+
+	if score.Tier != model.TierP0 {
+		t.Errorf("tier = %q (priority %.1f), want P0", score.Tier, score.Priority)
+	}
+}

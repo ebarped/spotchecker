@@ -479,7 +479,7 @@ func TestAssignTier(t *testing.T) {
 		{"collect_data low conf", 50, 0.20, model.TierCollectData},
 		{"p0 high conf", 46, 0.60, model.TierP0},
 		{"p0 priority but low conf → p1", 46, 0.40, model.TierP1},
-		{"p1", 40, 0.60, model.TierP1},
+		{"p1", 36, 0.60, model.TierP1},
 		{"p2", 25, 0.60, model.TierP2},
 		{"p3", 10, 0.60, model.TierP3},
 	}

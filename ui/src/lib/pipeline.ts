@@ -658,7 +658,7 @@ export const PIPELINE_DETAILS: PhaseDetail[] = [
 			'Cada establecimiento con score entra en la cola, se le asigna un tier y se ordena por prioridad descendente. El informe añade el resumen por tier, la cobertura y los casos de baja confianza que todavía no se pueden juzgar.',
 		facts: [
 			{ label: 'Orden', value: 'priority descendente' },
-			{ label: 'P0', value: 'priority ≥ 45 y confianza ≥ 0,5' },
+			{ label: 'P0', value: 'priority ≥ 37 y confianza ≥ 0,5' },
 			{ label: 'P1 / P2', value: '≥ 35 / ≥ 20' },
 			{ label: 'collect_data', value: 'confianza < 0,35' }
 		],
@@ -694,9 +694,9 @@ export const PIPELINE_DETAILS: PhaseDetail[] = [
 			columns: ['Condición', 'Tier'],
 			rows: [
 				{ cells: ['confianza < 0,35', 'collect_data'], status: 'done' },
-				{ cells: ['prioridad ≥ 45 y confianza ≥ 0,5', 'P0'], status: 'done' },
-				{ cells: ['prioridad ≥ 45 y confianza < 0,5', 'P1'], status: 'done' },
-				{ cells: ['prioridad 35–45', 'P1'], status: 'done' },
+				{ cells: ['prioridad ≥ 37 y confianza ≥ 0,5', 'P0'], status: 'done' },
+				{ cells: ['prioridad ≥ 37 y confianza < 0,5', 'P1'], status: 'done' },
+				{ cells: ['prioridad 35–37', 'P1'], status: 'done' },
 				{ cells: ['prioridad 20–35', 'P2'], status: 'done' },
 				{ cells: ['prioridad < 20', 'P3'], status: 'done' }
 			]

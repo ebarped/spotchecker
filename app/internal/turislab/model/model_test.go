@@ -17,7 +17,7 @@ func TestAssignTierRules(t *testing.T) {
 	}{
 		{"high priority high confidence", 90, 0.8, model.TierP0},
 		{"high priority low confidence capped to P1", 90, 0.4, model.TierP1},
-		{"P1 range", 40, 0.8, model.TierP1},
+		{"P1 range", 36, 0.8, model.TierP1},
 		{"P2 range", 25, 0.8, model.TierP2},
 		{"P3 range", 10, 0.8, model.TierP3},
 		{"too little confidence to act", 90, 0.30, model.TierCollectData},
