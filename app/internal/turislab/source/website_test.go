@@ -186,6 +186,9 @@ func TestWebsiteCollectRefusedConnectionIsDown(t *testing.T) {
 	if sigs[0].RawValue != "down" || sigs[0].Value != 1.0 {
 		t.Errorf("signal = %q/%v, want down/1", sigs[0].RawValue, sigs[0].Value)
 	}
+	if sigs[0].Weight != 0.60 {
+		t.Errorf("weight = %v, want 0.60 for a refused connection", sigs[0].Weight)
+	}
 	health := src.Health()
 	if health.Healthy {
 		t.Error("health must turn unhealthy after a request failure")
@@ -274,5 +277,8 @@ func TestWebsiteCollectTLSFailureIsWeakEvidence(t *testing.T) {
 	sig := sigs[0]
 	if sig.RawValue != "error" || sig.Value != 0.7 || sig.Confidence != 0.40 {
 		t.Errorf("signal = %q value %v conf %v, want error/0.7/0.40", sig.RawValue, sig.Value, sig.Confidence)
+	}
+	if sig.Weight != 0.30 {
+		t.Errorf("weight = %v, want 0.30 for a weak error", sig.Weight)
 	}
 }

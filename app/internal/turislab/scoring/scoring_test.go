@@ -220,7 +220,7 @@ func TestActivitySignalsRaiseRiskWithoutDirectStatus(t *testing.T) {
 	// activity signals must be able to reach "suspected" on their own. The
 	// prior still keeps either one of them from claiming a closure alone.
 	signals := []*model.Signal{
-		signal(model.KindWebStatus, model.FamilyActivity, "down", 1.0, 0.65, 0.30),
+		signal(model.KindWebStatus, model.FamilyActivity, "down", 1.0, 0.65, 0.60),
 		signal(model.KindReviewRecency, model.FamilyActivity, "2023-01-01", 0.9, 0.60, 0.50),
 	}
 	score := engine().Compute(est("e1"), signals, nil, 100)
@@ -228,11 +228,40 @@ func TestActivitySignalsRaiseRiskWithoutDirectStatus(t *testing.T) {
 	if !score.RiskKnown {
 		t.Fatal("risk_known = false, want true with activity evidence")
 	}
-	if want := 0.698; math.Abs(score.ClosureRisk-want) > 0.01 {
+	if want := 0.764; math.Abs(score.ClosureRisk-want) > 0.01 {
 		t.Errorf("closure_risk = %.3f, want ~%.3f", score.ClosureRisk, want)
 	}
 	if score.Status != model.StatusClosureSuspected {
 		t.Errorf("status = %q, want closure_suspected: dead site + years of silence", score.Status)
+	}
+}
+
+func TestDeadSiteAndRecentReviewReachFiftyPercent(t *testing.T) {
+	// Regression for V-CO-017078 HORNO SANBRANDÁN: a dead official website is
+	// hard evidence, while a review from ~4 months ago is only a weak hint of
+	// activity. Together they must land around 50%, not in the low 30s.
+	signals := []*model.Signal{
+		signal(model.KindRating, model.FamilyReviews, "3.8", 3.8, 0.70, 0.30),
+		signal(model.KindReviewCount, model.FamilyReviews, "565", 565, 0.70, 0.20),
+		signal(model.KindReviewRecency, model.FamilyActivity, "2026-07-29 (hace 114 días)", 0.15, 0.60, 0.50),
+		signal(model.KindWebStatus, model.FamilyActivity, "down", 1.0, 0.65, 0.60),
+	}
+	score := engine().Compute(est("e1"), signals, nil, 730)
+
+	if !score.RiskKnown {
+		t.Fatal("risk_known = false, want true with activity evidence")
+	}
+	if score.ClosureRisk < 0.48 || score.ClosureRisk > 0.55 {
+		t.Errorf("closure_risk = %.3f, want ~0.51", score.ClosureRisk)
+	}
+	if score.Priority < 26 || score.Priority > 29 {
+		t.Errorf("priority = %.2f, want ~27 with a fully stale inspection", score.Priority)
+	}
+	if score.Tier != model.TierP2 {
+		t.Errorf("tier = %q, want P2 (the risk change alone does not promote it)", score.Tier)
+	}
+	if score.Status != model.StatusActive {
+		t.Errorf("status = %q, want active: the 114-day review is still an alive signal", score.Status)
 	}
 }
 

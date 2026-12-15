@@ -59,6 +59,7 @@ func main() {
 		streets        = flag.String("streets", "RAMON FERREIRO,NOREAS,CAMPO CASTELO", "comma-separated street fragments for the restaurant directory (it has no coordinates)")
 		maxAlox        = flag.Int("max-alox", 6, "maximum accommodation records")
 		maxRest        = flag.Int("max-rest", 4, "maximum restaurant records")
+		includeIDs     = flag.String("ids", "", "comma-separated REAT sinaturas to include on top of the geographic/street selection")
 		restauracion   = flag.String("restauracion-url", defaultRestauracionURL, "restaurant directory URL")
 		aloxamentosURL = flag.String("aloxamentos-url", defaultAloxamentosURL, "accommodation directory URL")
 	)
@@ -77,6 +78,10 @@ func main() {
 
 	rest := selectRestaurants(restRows, *concello, splitList(*streets), *maxRest)
 	alox := selectAccommodation(aloxRows, *concello, *lat, *lng, *radius, *maxAlox)
+
+	if ids := splitList(*includeIDs); len(ids) > 0 {
+		rest, alox = appendExtra(restRows, aloxRows, rest, alox, ids, *lat, *lng)
+	}
 
 	// The restaurant directory has no coordinates. When two selected records
 	// share street and number they are the same building, so the one with
@@ -276,6 +281,81 @@ func capRecords(rs []record, max int) []record {
 		return rs[:max]
 	}
 	return rs
+}
+
+// appendExtra adds records by sinatura even when they do not match the
+// street/radius filters. This keeps stale REAT rows reproducible: a business
+// may still be registered after it has closed, and the scanner should be the
+// one to discover that, not the dataset notes.
+func appendExtra(restRows, aloxRows []map[string]string, rest, alox []record, ids []string, lat, lng float64) ([]record, []record) {
+	want := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		want[id] = true
+	}
+	seen := make(map[string]bool)
+	for _, r := range rest {
+		seen[r.id] = true
+	}
+	for _, r := range alox {
+		seen[r.id] = true
+	}
+
+	for _, row := range restRows {
+		id := row["sinatura"]
+		if !want[id] || seen[id] {
+			continue
+		}
+		rest = append(rest, record{
+			id:           id,
+			name:         row["denominacion"],
+			category:     categoryFromLabel(row["tipoloxia"]),
+			address:      firstNonEmpty(row["direccion"], row["lugar"]),
+			municipality: titleCase(row["concello"]),
+			province:     titleCase(row["provincia"]),
+			postalCode:   postalCode(row["codigo_postal"]),
+			priority:     -1,
+		})
+		seen[id] = true
+	}
+	for _, row := range aloxRows {
+		id := row["sinatura"]
+		if !want[id] || seen[id] {
+			continue
+		}
+		rlat, ok1 := parseCoord(row["latitude"])
+		rlng, ok2 := parseCoord(row["lonxitude"])
+		var latPtr, lngPtr *float64
+		var dist float64
+		if ok1 && ok2 {
+			latPtr, lngPtr = &rlat, &rlng
+			dist = distance(lat, lng, rlat, rlng)
+		}
+		alox = append(alox, record{
+			id:           id,
+			name:         row["denominacion"],
+			category:     categoryFromLabel(row["tipo"]),
+			stars:        parseStars(row["categoria"]),
+			address:      firstNonEmpty(row["direccion"], row["lugar"]),
+			municipality: titleCase(row["concello"]),
+			province:     titleCase(row["provincia"]),
+			postalCode:   postalCode(row["codigo_postal"]),
+			phone:        row["telefono"],
+			lat:          latPtr,
+			lng:          lngPtr,
+			dist:         dist,
+		})
+		seen[id] = true
+	}
+	return rest, alox
+}
+
+func firstNonEmpty(values ...string) string {
+	for _, v := range values {
+		if v = strings.TrimSpace(v); v != "" {
+			return v
+		}
+	}
+	return ""
 }
 
 // inheritCoordinates copies coordinates between records that share street and

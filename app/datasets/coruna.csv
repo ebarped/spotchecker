@@ -1,0 +1,14 @@
+id,name,category,stars,address,municipality,province,postal_code,country,lat,lng,phone,email,website,registry_id,certifications,last_inspection_at,last_inspection_result,google_place_id,tripadvisor_id,yelp_id,osm_id,notes,id_generated
+R-CO-003521,ALCUME,restaurant,,Galera nº 44-46,A Coruña,A Coruña,15003,ES,,,,,,R-CO-003521,,,,,,,,,false
+V-CO-013998,CARNIVALE BURGER,bar,,"ORILLAMAR nº 24, andar BJ",A Coruña,A Coruña,15001,ES,,,,,,V-CO-013998,,,,,,,,,false
+V-CO-017078,HORNO SANBRANDÁN,bar,,"ORILLAMAR, 15",A Coruña,A Coruña,,ES,,,,,,V-CO-017078,,,,,,,,,false
+V-CO-014298,PATACHÍN,bar,,"ORILLAMAR, 16 BAIXO",A Coruña,A Coruña,15002,ES,,,,,,V-CO-014298,,,,,,,,,false
+V-CO-015241,MIAU,bar,,"ORILLAMAR, 4",A Coruña,A Coruña,15001,ES,43.373690,-8.394170,,,,V-CO-015241,,,,,,,,,false
+R-CO-003087,ROMA I,restaurant,,"Orillamar, 88",A Coruña,A Coruña,15002,ES,,,,,,R-CO-003087,,,,,,,,,false
+R-CO-003225,EL PESCADOR II,restaurant,,"Médico Rodríguez, 15",A Coruña,A Coruña,15004,ES,,,,,,R-CO-003225,,,,,,,,,false
+H-CO-000129,ALDA ALBORAN ROOMS,hotel,3,RIEGO DE AGUA Nº 14,A Coruña,A Coruña,15001,ES,43.370720,-8.397220,,,,H-CO-000129,,,,,,,,,false
+A-CO-000291,NORO PLAZA,other,,CALLE PLAZA Nº 5-7,A Coruña,A Coruña,15001,ES,43.372280,-8.397300,,,,A-CO-000291,,,,,,,,,false
+H-CO-002759,HOTEL ALDA GALERÍA CORUÑA,hotel,2,CALLE RIEGO DE AGUA Nº 50,A Coruña,A Coruña,15001,ES,43.370620,-8.397700,,,,H-CO-002759,,,,,,,,,false
+A-CO-000409,APARTAMENTOS RUA DO ANXO,other,,CALLEJON DEL ANGEL Nº 5,A Coruña,A Coruña,15001,ES,43.370660,-8.398510,,,,A-CO-000409,,,,,,,,,false
+H-CO-002937,OLA BARRERA,hotel,1,CALLE BARRERA Nº 16,A Coruña,A Coruña,15001,ES,43.371260,-8.399350,670 42 79 69,,,H-CO-002937,,,,,,,,,false
+H-CO-001996,MIAU,hotel,2,"ORILLAMAR, 4",A Coruña,A Coruña,15001,ES,43.373690,-8.394170,981229987,,,H-CO-001996,,,,,,,,,false

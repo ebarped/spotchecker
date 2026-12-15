@@ -171,7 +171,10 @@ func (w *WebsiteSource) Collect(ctx context.Context, est *model.Establishment) (
 	case "404", "down":
 		sig.Value = 1.0
 		sig.Confidence = 0.65
-		sig.Weight = 0.30
+		// A hard failure (404 or refused connection) is direct evidence of
+		// abandonment. A weak "error" (TLS/DNS oddities) stays at 0.30 so a
+		// local filter cannot fake a closure.
+		sig.Weight = 0.60
 	default:
 		// A site that cannot be checked is not the same as a dead one, but
 		// it is not neutral either: combined with stale reviews it should

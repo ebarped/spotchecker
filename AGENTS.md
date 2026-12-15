@@ -131,6 +131,7 @@ concello y radio, y escribe el CSV canónico. Flags:
 | `-radius` | `500` | Radio en metros para aloxamentos |
 | `-streets` | `RAMON FERREIRO,NOREAS,CAMPO CASTELO` | Calles para restauración (no tiene coordenadas) |
 | `-max-alox` / `-max-rest` | `6` / `4` | Tope por directorio |
+| `-ids` | — | Sinaturas REAT adicionales a incluir aunque no pasen los filtros (p. ej. fichas obsoletas de negocios ya cerrados) |
 
 Como restauración no tiene coordenadas, se selecciona por calle. Cuando dos
 fichas comparten calle y número (mismo edificio) y una tiene coordenadas, el

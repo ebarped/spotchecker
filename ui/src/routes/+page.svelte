@@ -18,7 +18,6 @@
 		TIERS,
 		TIER_COLORS,
 		TIER_LABELS,
-		judgeRiskText,
 		riskText,
 		scanAge,
 		scoreChanges,
@@ -336,7 +335,7 @@
 							<th class="px-4 py-3 font-semibold">Establecimiento</th>
 							<th class="px-4 py-3 font-semibold">Tier</th>
 							<th class="px-4 py-3 font-semibold">Estado</th>
-							<th class="px-4 py-3 font-semibold">Riesgo</th>
+							<th class="px-4 py-3 font-semibold" title="Riesgo calculado por el motor (el riesgo del juez está en el detalle)">Riesgo</th>
 							<th class="px-4 py-3 font-semibold">Motivo</th>
 							<th class="px-4 py-3 font-semibold">Scan</th>
 							<th class="px-4 py-3"></th>
@@ -394,8 +393,8 @@
 										<span class="text-xs text-faint">—</span>
 									{/if}
 								</td>
-								<td class="px-4 py-3 font-mono text-muted">
-									{item.score ? judgeRiskText(item.score) : '—'}
+								<td class="px-4 py-3 font-mono text-muted" title="Riesgo del motor">
+									{item.score ? riskText(item.score) : '—'}
 								</td>
 								<td class="max-w-xs px-4 py-3 text-xs text-muted">
 									{#if item.score}

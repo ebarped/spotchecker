@@ -67,7 +67,7 @@ Reglas:
 5. Un local "cerrado ahora" por horario no es un cierre permanente: distingue "closed_temporarily" y "seasonal" solo cuando la evidencia lo diga.
 6. Con poca o nula evidencia, responde "unknown" con confianza baja en vez de adivinar. Pero si hay señales de actividad (web viva, reseñas recientes), no respondas "unknown": úsalas.
 7. Si la web responde y hay reseñas recientes, el negocio probablemente sigue activo aunque falte el estado de Google.
-8. El riesgo es tuyo: pondera todas las señales del expediente y da un número coherente con tu veredicto. No copies sin más el riesgo del motor: si tu veredicto lo corrige, el número debe reflejarlo.
+8. El riesgo es tuyo, pero el del motor es una referencia anclada: salvo evidencia directa en contrario (por ejemplo un cierre declarado por Google Maps), mantén tu número dentro de ±0,10 del riesgo del motor. Pondera todas las señales y da un número coherente con tu veredicto; si te apartas del motor, cita en la justificación la evidencia concreta que lo explica.
 
 Responde SOLO con un objeto JSON válido, sin markdown ni texto alrededor, con esta forma exacta:
 {"verdict":"active|closure_suspected|closure_confirmed|closed_temporarily|seasonal|unknown","confidence":0.0,"risk":0.0,"rationale":"una o dos frases en español citando las señales que motivan la decisión"}

@@ -248,6 +248,21 @@ func TestReviewParsesJudgeRisk(t *testing.T) {
 	}
 }
 
+func TestReviewInstructionAnchorsRiskToEngine(t *testing.T) {
+	// The queue used to show the judge's number, which could drift far from
+	// the deterministic score driving the tier. The prompt must ask the
+	// model to stay close to the engine unless it has direct contrary
+	// evidence.
+	llm := &fakeLLM{name: "m", text: `{"verdict":"active","confidence":0.5,"risk":0.5,"rationale":"ok"}`}
+	if _, err := newJudge(llm).Review(context.Background(), testEstablishment(), testSignals(), nil); err != nil {
+		t.Fatalf("Review: %v", err)
+	}
+	parts := llm.request.Config.SystemInstruction.Parts
+	if len(parts) == 0 || !strings.Contains(parts[0].Text, "±0,10") {
+		t.Error("system instruction must anchor the judge risk to the engine with ±0,10")
+	}
+}
+
 func TestReviewClampsJudgeRisk(t *testing.T) {
 	cases := []struct {
 		raw  string
