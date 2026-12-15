@@ -458,7 +458,7 @@ describe('riskText', () => {
 		// The queue shows the engine risk; the detail view shows both. A
 		// second opinion must not silently overwrite the number that drives
 		// the tier and priority.
-		const both = score({ closure_risk: 0.51, risk_known: true, judge_risk: 0.45, judge_risk_known: true });
+		const both = score({ closure_risk: 0.51, risk_known: true, judge_status: 'active', judge_risk: 0.45, judge_risk_known: true });
 		expect(riskText(both)).toBe('51%');
 		expect(judgeRiskText(both)).toBe('45%');
 	});
